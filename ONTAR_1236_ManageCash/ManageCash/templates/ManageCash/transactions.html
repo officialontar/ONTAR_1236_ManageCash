@@ -1,0 +1,73 @@
+{% extends 'ManageCash/base.html' %}
+
+{% block content %}
+
+<div class="max-w-6xl mx-auto px-6 py-10">
+
+    <div class="bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden">
+
+        <div class="px-6 py-5 border-b bg-gray-50">
+            <h2 class="text-3xl font-bold text-center text-gray-800">
+                All Transactions
+            </h2>
+            <p class="text-center text-gray-500 mt-2">
+                View all your income and expense records
+            </p>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-left">
+                <thead class="bg-slate-900 text-white">
+                    <tr>
+                        <th class="px-6 py-4 font-semibold">Type</th>
+                        <th class="px-6 py-4 font-semibold">Description</th>
+                        <th class="px-6 py-4 font-semibold">Amount</th>
+                        <th class="px-6 py-4 font-semibold">Date</th>
+                    </tr>
+                </thead>
+
+                <tbody class="divide-y divide-gray-200">
+                    {% for item in items %}
+                        <tr class="hover:bg-gray-50 transition duration-300">
+
+                            <td class="px-6 py-4">
+                                {% if item.type == 'income' %}
+                                    <span class="px-3 py-1 rounded-full text-sm font-semibold bg-green-100 text-green-700">
+                                        Income
+                                    </span>
+                                {% else %}
+                                    <span class="px-3 py-1 rounded-full text-sm font-semibold bg-red-100 text-red-700">
+                                        Expense
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td class="px-6 py-4 text-gray-700">
+                                {{ item.description }}
+                            </td>
+
+                            <td class="px-6 py-4 font-semibold text-gray-800">
+                                {{ item.amount }}
+                            </td>
+
+                            <td class="px-6 py-4 text-gray-600">
+                                {{ item.datetime }}
+                            </td>
+
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="4" class="px-6 py-8 text-center text-gray-500">
+                                No transactions found.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

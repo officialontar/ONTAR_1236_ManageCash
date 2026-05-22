@@ -1,0 +1,76 @@
+{% extends 'ManageCash/base.html' %}
+
+{% block content %}
+
+<div class="max-w-6xl mx-auto px-6 py-8">
+
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold text-gray-800">Dashboard</h1>
+
+        <div class="space-x-2">
+            <a href="{% url 'add_cash' %}" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 transition duration-300">
+                Add Cash
+            </a>
+            <a href="{% url 'add_expense' %}" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 transition duration-300">
+                Add Expense
+            </a>
+            <a href="{% url 'transactions' %}" class="bg-gray-200 text-gray-800 px-4 py-2 rounded hover:bg-gray-300 transition duration-300">
+                View All
+            </a>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+
+        <div class="bg-white p-6 rounded-lg shadow border border-gray-200">
+            <p class="text-gray-500">Total Income</p>
+            <h2 class="text-2xl font-bold text-gray-900">{{ total_cash }}</h2>
+        </div>
+
+        <div class="bg-white p-6 rounded-lg shadow border border-gray-200">
+            <p class="text-gray-500">Total Expense</p>
+            <h2 class="text-2xl font-bold text-gray-900">{{ total_expense }}</h2>
+        </div>
+
+        <div class="bg-white p-6 rounded-lg shadow border border-gray-200">
+            <p class="text-gray-500">Balance</p>
+            <h2 class="text-2xl font-bold text-gray-900">{{ balance }}</h2>
+        </div>
+
+    </div>
+
+    <h2 class="text-xl font-bold text-gray-800 mb-4">Recent Transactions</h2>
+
+    <div class="bg-white rounded-lg shadow border border-gray-200 overflow-hidden">
+        <table class="w-full text-left">
+            <thead class="bg-gray-100">
+                <tr>
+                    <th class="px-4 py-3 text-gray-700">Type</th>
+                    <th class="px-4 py-3 text-gray-700">Description</th>
+                    <th class="px-4 py-3 text-gray-700">Amount</th>
+                    <th class="px-4 py-3 text-gray-700">Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for entry in entries %}
+                    <tr class="border-t">
+                        <td class="px-4 py-3">{{ entry.type }}</td>
+                        <td class="px-4 py-3">{{ entry.description }}</td>
+                        <td class="px-4 py-3">{{ entry.amount }}</td>
+                        <td class="px-4 py-3">{{ entry.datetime }}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="4" class="px-4 py-3 text-gray-500">
+                            No transactions yet.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}
